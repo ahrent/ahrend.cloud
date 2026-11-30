@@ -40,13 +40,19 @@ Running Spooler
 [FAIL] TcpTestSucceeded : False
 {{< /terminal >}}
 
+In short – the same lines as on the home page card:
+
+{{< vorschau >}}
+
 ### Dead end
 
 Dead ends are welcome: "That didn't help because …". It saves the reader time.
 
 ## Cause
 
-One paragraph explaining the cause, with a figure if needed.
+One paragraph explaining the cause, with a figure if needed. Only the failing line here:
+
+{{< vorschau nur="fail" titel="cause" >}}
 
 {{< abb nr="1" datei="ablauf" titel="Connection flow (sample)" >}}Blue is the decisive path, red the error.{{< /abb >}}
 

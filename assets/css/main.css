@@ -213,7 +213,11 @@ p { margin: 0 0 1em; }
 .mini-term__line b { color: var(--term-acc); font-weight: 600; white-space: pre; margin-right: 0.6em; }
 .mini-term__line.is-fail { background: var(--term-fail-soft); }
 .mini-term__line.is-fail b { color: var(--term-fail); }
-@media (max-width: 899px) { .mini-term { display: none; } }
+@media (max-width: 899px) { .mini-term:not(.mini-term--inline) { display: none; } }
+/* im Artikel: volle Breite, auch auf dem Handy */
+.mini-term--inline { pointer-events: auto; font-size: 15px; border-radius: var(--radius-lg); }
+.mini-term--inline .mini-term__line { white-space: pre-wrap; overflow: visible; text-overflow: clip; padding-left: calc(var(--space-4) + 7ch); text-indent: -7ch; }
+.mini-term--inline .mini-term__line b { margin-right: 1ch; }
 
 /* ---------- Kurz notiert + Themen ---------- */
 .split { display: grid; gap: var(--space-7); grid-template-columns: 1fr; }

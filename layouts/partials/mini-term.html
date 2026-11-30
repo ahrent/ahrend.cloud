@@ -1,0 +1,16 @@
+{{- /*
+  Kleines Terminal-Fenster (Designelement).
+  Aufruf: partial "mini-term.html" (dict "zeilen" $slice "titel" "diagnose" "inline" false)
+  Zeilen mit „[ OK ]“ bzw. „[FAIL]“ am Anfang werden markiert, [FAIL] zusätzlich hinterlegt.
+*/ -}}
+{{- $titel := .titel | default "diagnose" -}}
+<div class="mini-term{{ if .inline }} mini-term--inline{{ end }}"{{ if not .inline }} aria-hidden="true"{{ end }}>
+  <div class="mini-term__bar">PS C:\&gt; {{ $titel }}</div>
+  <div class="mini-term__body">
+    {{- range .zeilen }}
+      {{- if hasPrefix . "[FAIL]" }}<span class="mini-term__line is-fail"><b>[FAIL]</b>{{ strings.TrimPrefix "[FAIL]" . }}</span>
+      {{- else if hasPrefix . "[ OK ]" }}<span class="mini-term__line"><b>[ OK ]</b>{{ strings.TrimPrefix "[ OK ]" . }}</span>
+      {{- else }}<span class="mini-term__line">{{ . }}</span>{{ end }}
+    {{- end }}
+  </div>
+</div>

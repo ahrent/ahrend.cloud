@@ -50,6 +50,8 @@ vorschau:                    # optional: Ausschnitt auf der Startseiten-Karte
 ```
 
 Ohne `vorschau` bleibt die hervorgehobene Karte einspaltig.
+Im Artikel zeigt `{{< vorschau >}}` dieselben Zeilen; `{{< vorschau nur="fail" >}}` nur die Fehlerzeilen,
+`titel="ursache"` ändert die Titelzeile (Standard: „diagnose“).
 
 ### Terminal-Block
 

@@ -1,7 +1,8 @@
 {{- /*
   Hervorgehobene Karte (neuester Artikel).
-  Optional im Front Matter:  vorschau: ["[ OK ] …", "[ OK ] …", "[FAIL] …"]
+  Optional im Front Matter:  vorschau: ["[ OK ] …", "[ OK ] …", "[FAIL] …"]  (vorschau_titel: Standard „diagnose“)
   → kleiner Terminal-Ausschnitt rechts neben dem Text. Ohne „vorschau“ bleibt die Karte einspaltig.
+  Im Artikel zeigt {{< vorschau >}} dieselben Zeilen.
 */ -}}
 {{- $p := . -}}
 <article class="card card--featured{{ if $p.Params.vorschau }} card--with-preview{{ end }}">
@@ -18,15 +19,6 @@
     </p>
   </div>
   {{- with $p.Params.vorschau }}
-  <div class="mini-term" aria-hidden="true">
-    <div class="mini-term__bar">PS C:\&gt; diagnose</div>
-    <div class="mini-term__body">
-      {{- range . }}
-        {{- if hasPrefix . "[FAIL]" }}<span class="mini-term__line is-fail"><b>[FAIL]</b>{{ strings.TrimPrefix "[FAIL]" . }}</span>
-        {{- else if hasPrefix . "[ OK ]" }}<span class="mini-term__line"><b>[ OK ]</b>{{ strings.TrimPrefix "[ OK ]" . }}</span>
-        {{- else }}<span class="mini-term__line">{{ . }}</span>{{ end }}
-      {{- end }}
-    </div>
-  </div>
+  {{ partial "mini-term.html" (dict "zeilen" . "titel" $p.Params.vorschau_titel) }}
   {{- end }}
 </article>

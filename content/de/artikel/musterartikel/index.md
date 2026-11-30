@@ -40,13 +40,19 @@ Running Spooler
 [FAIL] TcpTestSucceeded : False
 {{< /terminal >}}
 
+Kurz zusammengefasst – dieselben Zeilen wie auf der Startseiten-Karte:
+
+{{< vorschau >}}
+
 ### Sackgasse
 
 Sackgassen dürfen rein: „Das hat nicht geholfen, weil …“. Das spart dem Leser Zeit.
 
 ## Ursache
 
-Ein Absatz, der die Ursache erklärt, bei Bedarf mit Abbildung.
+Ein Absatz, der die Ursache erklärt, bei Bedarf mit Abbildung. Hier nur die Fehlerzeile:
+
+{{< vorschau nur="fail" titel="ursache" >}}
 
 {{< abb nr="1" datei="ablauf" titel="Verbindungsablauf (Muster)" >}}Blau ist der entscheidende Pfad, Rot der Fehler.{{< /abb >}}
 
