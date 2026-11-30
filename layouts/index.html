@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{- $articles := where site.RegularPages "Type" "artikel" }}
+{{- $notes := where site.RegularPages "Type" "kurz" }}
+{{- $artSection := partial "home-section.html" "artikel" }}
+{{- $noteSection := partial "home-section.html" "kurz" }}
+
+<section class="hero">
+  <div class="container">
+    <span class="label label--acc">{{ i18n "heroLabel" }}</span>
+    <h1 class="hero__title">{{ i18n "heroTitle" }}</h1>
+    <p class="hero__text">{{ i18n "heroText" }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-latest">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title" id="h-latest">{{ i18n "latest" }}</h2>
+      {{- with $artSection }}<a class="section__more" href="{{ .RelPermalink }}">{{ i18n "allArticles" }} →</a>{{ end }}
+    </div>
+    {{- with $articles }}
+      {{ partial "card.html" (dict "page" (index . 0) "featured" true) }}
+      {{- $rest := after 1 . | first (int site.Params.homeCards) }}
+      {{- with $rest }}
+      <h2 class="visually-hidden">{{ i18n "moreArticles" }}</h2>
+      <ul class="cards mt-5">
+        {{- range . }}<li>{{ partial "card.html" (dict "page" .) }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    {{- else }}
+      <p class="empty">{{ i18n "emptyArticles" }}</p>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container split">
+    <div aria-labelledby="h-notes">
+      <div class="section__head">
+        <h2 class="section__title" id="h-notes">{{ i18n "notes" }}</h2>
+        {{- with $noteSection }}<a class="section__more" href="{{ .RelPermalink }}">{{ i18n "allNotes" }} →</a>{{ end }}
+      </div>
+      {{- with $notes }}
+      <ul class="notes">
+        {{- range first (int site.Params.homeNotes) . }}{{ partial "note-row.html" . }}{{ end }}
+      </ul>
+      {{- else }}
+      <p class="empty">{{ i18n "emptyNotes" }}</p>
+      {{- end }}
+    </div>
+    <div aria-labelledby="h-topics">
+      <div class="section__head">
+        <h2 class="section__title" id="h-topics">{{ i18n "topics" }}</h2>
+      </div>
+      {{ partial "topics.html" . }}
+    </div>
+  </div>
+</section>
+{{ end }}

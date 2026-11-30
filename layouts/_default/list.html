@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-head">
+    <span class="label label--acc">{{ if eq .Kind "term" }}// {{ lower (i18n "tagged") }}{{ else }}// {{ lower .Title }}{{ end }}</span>
+    <h1 class="page-head__title">{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+  </header>
+  {{- if eq .Kind "taxonomy" }}
+    {{ partial "topics.html" . }}
+  {{- else }}
+    {{- $pager := .Paginate .Pages }}
+    <ul class="cards">
+      {{- range $pager.Pages }}<li>{{ partial "card.html" (dict "page" .) }}</li>{{ end }}
+    </ul>
+    {{ partial "pager.html" $pager }}
+  {{- end }}
+</div>
+{{ end }}

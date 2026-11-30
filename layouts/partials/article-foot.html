@@ -1,0 +1,8 @@
+<footer class="article-foot">
+  <div class="article-foot__row">
+    <span class="mono" style="font-size:13px">{{ i18n "updated" }} {{ .Lastmod | time.Format ":date_medium" }}</span>
+    {{- with site.Params.linkedin }}
+    <a href="{{ . }}" rel="me noopener">LinkedIn →</a>
+    {{- end }}
+  </div>
+</footer>

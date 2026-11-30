@@ -1,0 +1,130 @@
+# ahrend.cloud – zentrale Konfiguration
+# Alles, was sich ändern kann, steht hier an genau einer Stelle.
+
+baseURL = "https://ahrend.cloud/"
+title = "ahrend.cloud"
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+timeZone = "Europe/Berlin"
+summaryLength = 30
+capitalizeListTitles = false
+
+[pagination]
+  pagerSize = 12
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  author = "Tim Ahrend"
+  linkedin = "https://www.linkedin.com/in/tim-ahrend-6b940b1b5/"
+  # Kontakt-Mail; wird auf der Seite gegen Spam-Bots verschleiert ausgegeben.
+  # Später: kontakt@ahrend.cloud als Weiterleitung.
+  emailUser = "ahrendtim1"
+  emailDomain = "googlemail.com"
+  # Regel für das Inhaltsverzeichnis (toc: auto)
+  tocMinMinutes = 7
+  tocMinHeadings = 5
+  # Anzahl Karten auf der Startseite
+  homeCards = 6
+  homeNotes = 5
+
+[languages]
+  [languages.de]
+    label = "Deutsch"
+    locale = "de-DE"
+    contentDir = "content/de"
+    weight = 1
+    [languages.de.params]
+      # Serienname – hier an einer Stelle änderbar
+      serie = "Aus dem Projekt"
+      description = "Gelöste Fälle aus Citrix- und Microsoft-Projekten – mit Gruppenrichtlinie, Intune-Pfad und Prüfbefehl zum direkten Nachbauen."
+    [[languages.de.menus.main]]
+      name = "Artikel"
+      pageRef = "/artikel"
+      weight = 10
+    [[languages.de.menus.main]]
+      name = "Kurz notiert"
+      pageRef = "/kurz"
+      weight = 20
+    [[languages.de.menus.main]]
+      name = "Über mich"
+      pageRef = "/ueber-mich"
+      weight = 30
+
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    contentDir = "content/en"
+    weight = 2
+    [languages.en.params]
+      serie = "From the field"
+      description = "Solved cases from Citrix and Microsoft projects – with the Group Policy setting, the Intune path and a command to verify, ready to reproduce."
+    [[languages.en.menus.main]]
+      name = "Articles"
+      pageRef = "/articles"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Notes"
+      pageRef = "/notes"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/about"
+      weight = 30
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[minify]
+  [minify.tdewolff.html]
+    keepWhitespace = false
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
+
+# Datenschutz: keine externen Dienste
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.instagram]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.x]
+    disable = true
+  [privacy.youTube]
+    disable = true
+
+[services]
+  [services.rss]
+    limit = 20
+
+[sitemap]
+  changeFreq = "monthly"
+
+# Farben für die erzeugten Open-Graph-Bilder (nicht für die Seite – die nutzt tokens.css)
+[params.og]
+  text = "#EEF0F3"
+  muted = "#A3AAB5"
+  acc = "#4C8DFF"

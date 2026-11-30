@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container">
+    {{ partial "wordmark.html" . }}
+    <nav class="nav" id="site-nav" aria-label="{{ i18n "menu" }}">
+      <ul class="nav__list">
+        {{- $current := . }}
+        {{- range site.Menus.main }}
+        {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+        {{- with .Page }}{{ if and $current.Section (eq $current.Section .Section) }}{{ $active = true }}{{ end }}{{ end }}
+        <li><a class="nav__link{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      {{ partial "lang-switch.html" . }}
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="{{ i18n "themeToggle" }}" title="{{ i18n "themeToggle" }}">
+        {{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{ i18n "menu" }}">
+        {{ partial "icon.html" "menu" }}
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,8 @@
+{{- /* „// aus dem projekt #01“ bzw. „// kurz notiert“ */ -}}
+{{- if eq .Type "artikel" -}}
+// {{ lower site.Params.serie }}{{ with .Params.nummer }} #{{ printf "%02d" (int .) }}{{ end }}
+{{- else if eq .Type "kurz" -}}
+// {{ lower (i18n "notes") }}
+{{- else -}}
+// {{ lower .Section }}
+{{- end -}}

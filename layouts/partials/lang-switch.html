@@ -1,0 +1,12 @@
+{{- /* Sprachumschalter: verlinkte Übersetzung, sonst Startseite der anderen Sprache */ -}}
+{{- $page := . -}}
+{{- range hugo.Sites -}}
+  {{- if ne .Language.Lang site.Language.Lang -}}
+    {{- $target := .Home -}}
+    {{- $lang := .Language.Lang -}}
+    {{- with index (where $page.Translations "Language.Lang" $lang) 0 }}{{ $target = . }}{{ end -}}
+    <a class="icon-btn" href="{{ $target.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}">
+      {{- partial "icon.html" "globe" }}<span>{{ upper $lang }}</span>
+    </a>
+  {{- end -}}
+{{- end -}}

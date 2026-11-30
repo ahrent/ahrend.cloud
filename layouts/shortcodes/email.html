@@ -1,0 +1,3 @@
+{{- /* Kontakt-Mail gegen Spam-Bots verschleiert. Adresse steht in hugo.toml (params.emailUser / emailDomain). */ -}}
+{{- $u := site.Params.emailUser -}}{{- $d := site.Params.emailDomain -}}
+<span data-mail="{{ base64Encode (printf "%s|%s" $d $u) }}">{{ $u }} [at] {{ replace $d "." " [dot] " }}</span>

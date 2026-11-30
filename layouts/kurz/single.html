@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="container">
+  <article class="article" data-article>
+    <header class="article-head">
+      <span class="label label--acc">{{ partial "series-label.html" . }}</span>
+      <h1 class="article-head__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="article-head__lead">{{ . }}</p>{{ end }}
+      {{ partial "article-meta.html" . }}
+    </header>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    {{ partial "article-foot.html" . }}
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,7 @@
+{{- /* Gibt die Listenseite eines Typs in der aktuellen Sprache zurück (artikel/kurz) */ -}}
+{{- $type := . -}}
+{{- $found := false -}}
+{{- range site.Sections -}}
+  {{- if and (not $found) (eq .Type $type) }}{{ $found = . }}{{ end -}}
+{{- end -}}
+{{- return $found -}}
