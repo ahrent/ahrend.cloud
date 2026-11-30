@@ -1,0 +1,32 @@
+{{- /*
+  Hervorgehobene Karte (neuester Artikel).
+  Optional im Front Matter:  vorschau: ["[ OK ] …", "[ OK ] …", "[FAIL] …"]
+  → kleiner Terminal-Ausschnitt rechts neben dem Text. Ohne „vorschau“ bleibt die Karte einspaltig.
+*/ -}}
+{{- $p := . -}}
+<article class="card card--featured{{ if $p.Params.vorschau }} card--with-preview{{ end }}">
+  <div class="card--featured__text">
+    <div class="card__kicker">
+      {{- with $p.Params.nummer }}<span class="badge">#{{ printf "%02d" (int .) }}</span>{{ end }}
+      <span class="label label--acc">{{ partial "series-label.html" (dict "page" $p "mode" "featured") }}</span>
+    </div>
+    <h2 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- with $p.Description }}<p class="card__text">{{ . }}</p>{{ end }}
+    <p class="card__meta">
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time>
+      · {{ i18n "minRead" $p.ReadingTime }}
+    </p>
+  </div>
+  {{- with $p.Params.vorschau }}
+  <div class="mini-term" aria-hidden="true">
+    <div class="mini-term__bar">PS C:\&gt; diagnose</div>
+    <div class="mini-term__body">
+      {{- range . }}
+        {{- if hasPrefix . "[FAIL]" }}<span class="mini-term__line is-fail"><b>[FAIL]</b>{{ strings.TrimPrefix "[FAIL]" . }}</span>
+        {{- else if hasPrefix . "[ OK ]" }}<span class="mini-term__line"><b>[ OK ]</b>{{ strings.TrimPrefix "[ OK ]" . }}</span>
+        {{- else }}<span class="mini-term__line">{{ . }}</span>{{ end }}
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</article>

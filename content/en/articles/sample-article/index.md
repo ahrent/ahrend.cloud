@@ -9,6 +9,11 @@ tags: ["citrix", "gpo"]
 getestet: "Sample environment"
 translationKey: "musterartikel"
 toc: true
+# optional: Terminal-Ausschnitt auf der Startseite (max. 3–4 Zeilen)
+vorschau:
+  - "[ OK ] Service is running"
+  - "[ OK ] Policy found"
+  - "[FAIL] Port 1494 not reachable"
 ---
 
 This article is a **draft** (`draft: true`) and doesn't appear on the live site. It shows how a case "From the field" is structured and what every building block looks like. The paths are placeholders.

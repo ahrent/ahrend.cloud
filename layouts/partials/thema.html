@@ -1,0 +1,10 @@
+{{- /* Anzeigename eines Themas. Aufruf: partial "thema.html" (dict "key" "cvad" "form" "name"|"kurz") */ -}}
+{{- $key := lower .key -}}
+{{- $form := .form | default "name" -}}
+{{- $out := $key -}}
+{{- with index hugo.Data.themen $key -}}
+  {{- with index . site.Language.Lang -}}
+    {{- with index . $form }}{{ $out = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

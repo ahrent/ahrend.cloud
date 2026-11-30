@@ -19,6 +19,7 @@ capitalizeListTitles = false
 
 [params]
   author = "Tim Ahrend"
+  authorShort = "Tim"
   linkedin = "https://www.linkedin.com/in/tim-ahrend-6b940b1b5/"
   # Kontakt-Mail; wird auf der Seite gegen Spam-Bots verschleiert ausgegeben.
   # Später: kontakt@ahrend.cloud als Weiterleitung.
@@ -29,6 +30,9 @@ capitalizeListTitles = false
   tocMinHeadings = 5
   # Anzahl Karten auf der Startseite
   homeCards = 6
+  # Farbe der Browserleiste (Handy) – entspricht --bg aus tokens.css
+  themeColorDark = "#16181C"
+  themeColorLight = "#F7F8FA"
   homeNotes = 5
 
 [languages]
@@ -37,6 +41,10 @@ capitalizeListTitles = false
     locale = "de-DE"
     contentDir = "content/de"
     weight = 1
+    [languages.de.permalinks.taxonomy]
+      tags = "/themen/"
+    [languages.de.permalinks.term]
+      tags = "/themen/:slug/"
     [languages.de.params]
       # Serienname – hier an einer Stelle änderbar
       serie = "Aus dem Projekt"
@@ -49,6 +57,10 @@ capitalizeListTitles = false
       name = "Kurz notiert"
       pageRef = "/kurz"
       weight = 20
+    [[languages.de.menus.main]]
+      name = "Themen"
+      pageRef = "/tags"
+      weight = 25
     [[languages.de.menus.main]]
       name = "Über mich"
       pageRef = "/ueber-mich"
@@ -71,12 +83,28 @@ capitalizeListTitles = false
       pageRef = "/notes"
       weight = 20
     [[languages.en.menus.main]]
+      name = "Topics"
+      pageRef = "/tags"
+      weight = 25
+    [[languages.en.menus.main]]
       name = "About"
       pageRef = "/about"
       weight = 30
+    [languages.en.permalinks.taxonomy]
+      tags = "/topics/"
+    [languages.en.permalinks.term]
+      tags = "/topics/:slug/"
+
+# Suchindex je Sprache (/suche.json bzw. /en/suche.json), ohne externe Dienste
+[outputFormats]
+  [outputFormats.suche]
+    mediaType = "application/json"
+    baseName = "suche"
+    isPlainText = true
+    notAlternative = true
 
 [outputs]
-  home = ["html", "rss"]
+  home = ["html", "rss", "suche"]
   section = ["html", "rss"]
   taxonomy = ["html"]
   term = ["html"]

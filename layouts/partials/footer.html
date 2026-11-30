@@ -1,14 +1,11 @@
 <footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div>
-      {{ partial "wordmark.html" . }}
-      <p class="site-footer__note">{{ i18n "footerNote" }}</p>
-    </div>
+  <div class="container site-footer__row">
+    <p class="site-footer__note">© {{ now.Year }} ahrend.cloud · {{ i18n "copyright" }}</p>
     <ul class="site-footer__links">
-      {{- with site.Params.linkedin }}<li><a href="{{ . }}" rel="me noopener">LinkedIn</a></li>{{ end }}
-      {{- with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">{{ i18n "rss" }}</a></li>{{ end }}
       <li><a href="{{ "/impressum/" | relURL }}" hreflang="de">{{ i18n "imprint" }}</a></li>
       <li><a href="{{ "/datenschutz/" | relURL }}" hreflang="de">{{ i18n "privacy" }}</a></li>
+      {{- with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">{{ i18n "rss" }}</a></li>{{ end }}
+      {{- with site.Params.linkedin }}<li><a href="{{ . }}" rel="me noopener">LinkedIn</a></li>{{ end }}
     </ul>
   </div>
 </footer>

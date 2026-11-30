@@ -4,7 +4,7 @@ description: "Entwurf, damit die Kartenansicht auf der Startseite gefüllt ist. 
 date: 2026-11-23
 draft: true
 nummer: 3
-tags: ["intune"]
+tags: ["intune", "gpo"]
 translationKey: "muster-3"
 ---
 

@@ -24,7 +24,7 @@
 {{- else if in (slice "benutzer" "user") $rl }}{{ $scope = i18n "policyUser" }}
 {{- else }}{{ errorf "Shortcode konfig: richtlinie muss \"Computer\" oder \"Benutzer\" sein, nicht \"%s\" (%s)" $r .Position }}{{ end -}}
 {{- $id := printf "konfig-%d" .Ordinal -}}
-{{- $sep := `<span class="sep">&gt;</span>` -}}
+{{- $sep := `<span class="sep" aria-label="&gt;">›</span>` -}}
 {{- $gpoParts := slice }}{{ range split $gpo ">" }}{{ $gpoParts = $gpoParts | append (htmlEscape (trim . " ")) }}{{ end -}}
 {{- $intParts := slice }}{{ range split $intune ">" }}{{ $intParts = $intParts | append (htmlEscape (trim . " ")) }}{{ end -}}
 <div class="konfig" data-konfig>

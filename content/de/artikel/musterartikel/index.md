@@ -9,6 +9,11 @@ tags: ["citrix", "gpo"]
 getestet: "Beispielumgebung (Muster)"
 translationKey: "musterartikel"
 toc: true
+# optional: Terminal-Ausschnitt auf der Startseite (max. 3–4 Zeilen)
+vorschau:
+  - "[ OK ] Dienst läuft"
+  - "[ OK ] Richtlinie gefunden"
+  - "[FAIL] Port 1494 nicht erreichbar"
 ---
 
 Dieser Artikel ist ein **Entwurf** (`draft: true`) und erscheint nicht auf der Live-Seite. Er zeigt, wie ein Fall „Aus dem Projekt“ aufgebaut ist und wie alle Bausteine aussehen. Die Pfade sind Platzhalter.

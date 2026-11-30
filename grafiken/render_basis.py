@@ -74,7 +74,7 @@ def og_base():
 
 
 def diagram(c, path):
-    W, H = 1520, 620
+    W, H = 1520, 700
     img = Image.new("RGBA", (W, H), c["card"])
     grid(img, c, 38)
     d = ImageDraw.Draw(img)
@@ -93,7 +93,14 @@ def diagram(c, path):
     d.text((950, 290), "1494/tcp", font=fs, fill=c["fail"])
     for a, b in [((1005, 365), (1035, 395)), ((1035, 365), (1005, 395))]:
         d.line([a, b], fill=c["fail"], width=6)
-    d.text((W - 60, H - 40), "ahrend.cloud", font=fs, fill=c["dim"], anchor="rs")
+    # Fuß: Linie, Bildunterschrift links, ahrend.cloud rechts (wie Abb. 01–05)
+    d.line([(60, H - 110), (W - 60, H - 110)], fill=c["line"], width=2)
+    fb = font("Inter-Regular.ttf", 26)
+    d.text((60, H - 55), "Blau ist der entscheidende Pfad, Rot der Fehler.", font=fb, fill=c["muted"], anchor="ls")
+    fw = font(HEAD, 28)
+    wc = d.textlength("cloud", font=fw)
+    d.text((W - 60, H - 55), "cloud", font=fw, fill=c["acc"], anchor="rs")
+    d.text((W - 60 - wc, H - 55), "ahrend.", font=fw, fill=c["dim"], anchor="rs")
     img.convert("RGB").save(path, optimize=True)
 
 

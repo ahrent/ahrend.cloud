@@ -1,5 +1,6 @@
 {{- /*
-  Abbildung mit Nummer, Titel, Bildunterschrift – automatisch hell/dunkel.
+  Abbildung – automatisch hell/dunkel. Kopf (// abb. NN), Titel und Bildunterschrift
+  stehen laut Leitfaden IM Bild; hier dienen sie als Alternativtext für Screenreader.
   Aufruf: {{< abb nr="1" datei="architektur" titel="Verbindungsablauf" >}}Ein Satz Bildunterschrift.{{< /abb >}}
   Bilder liegen im Artikelordner (Page Bundle):
     architektur-hell.png + architektur-dunkel.png  (empfohlen)
@@ -17,6 +18,7 @@
 {{- $single := .Page.Resources.GetMatch (printf "%s.*" $datei) -}}
 {{- if not (or $light $single) }}{{ errorf "Shortcode abb: Bild \"%s\" nicht im Artikelordner gefunden (%s)" $datei .Position }}{{ end -}}
 {{- $alt := printf "%s %s: %s" (i18n "figure") $nr $titel -}}
+{{- with trim .Inner " \n" }}{{ $alt = printf "%s – %s" $alt (. | plainify) }}{{ end -}}
 <figure class="abb" id="abb-{{ $nr }}">
   {{- if and $light $dark }}
     {{- $l := $light.Resize "1520x webp q85" }}{{ $d := $dark.Resize "1520x webp q85" }}
@@ -30,8 +32,4 @@
       <img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
     </a>
   {{- end }}
-  <figcaption class="abb__cap">
-    <span class="abb__nr">{{ i18n "figure" }} {{ printf "%02d" (int $nr) }}</span><span class="abb__title">{{ $titel }}</span>
-    {{- with trim .Inner " \n" }} – {{ . | $.Page.RenderString }}{{ end }}
-  </figcaption>
 </figure>

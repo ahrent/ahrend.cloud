@@ -1,7 +1,7 @@
 {{- with site.Taxonomies.tags }}
 <ul class="topics">
   {{- range .ByCount }}
-  <li><a class="topic" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span class="topic__count">{{ .Count }}</span></a></li>
+  <li><a class="topic" href="{{ .Page.RelPermalink }}">{{ partial "thema.html" (dict "key" .Page.Data.Term "form" "name") }}</a></li>
   {{- end }}
 </ul>
 {{- else }}

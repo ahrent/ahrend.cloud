@@ -1,5 +1,5 @@
 <header class="site-header">
-  <div class="container">
+  <div class="container site-header__row">
     {{ partial "wordmark.html" . }}
     <nav class="nav" id="site-nav" aria-label="{{ i18n "menu" }}">
       <ul class="nav__list">
@@ -12,8 +12,11 @@
       </ul>
     </nav>
     <div class="header-actions">
+      <button class="icon-btn icon-btn--box search-btn" type="button" data-search-open aria-label="{{ i18n "search" }}" title="{{ i18n "search" }} (Strg+K)">
+        {{ partial "icon.html" "search" }}
+      </button>
       {{ partial "lang-switch.html" . }}
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="{{ i18n "themeToggle" }}" title="{{ i18n "themeToggle" }}">
+      <button class="icon-btn icon-btn--box" type="button" data-theme-toggle aria-label="{{ i18n "themeToggle" }}" title="{{ i18n "themeToggle" }}">
         {{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}
       </button>
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{ i18n "menu" }}">
@@ -21,4 +24,8 @@
       </button>
     </div>
   </div>
+  {{- if eq .Kind "page" }}
+  <div class="progress" role="presentation"><div class="progress__bar"></div></div>
+  {{- end }}
 </header>
+{{ partial "search.html" . }}

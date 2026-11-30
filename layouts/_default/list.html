@@ -1,8 +1,14 @@
 {{ define "main" }}
 <div class="container">
   <header class="page-head">
-    <span class="label label--acc">{{ if eq .Kind "term" }}// {{ lower (i18n "tagged") }}{{ else }}// {{ lower .Title }}{{ end }}</span>
-    <h1 class="page-head__title">{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+    {{- if eq .Kind "term" }}
+    <span class="label label--acc"><span class="label__slash">//</span> {{ lower (i18n "tagged") }}</span>
+    <h1 class="page-head__title">{{ partial "thema.html" (dict "key" .Data.Term "form" "name") }}</h1>
+    {{- else }}
+    <span class="label label--acc"><span class="label__slash">//</span> {{ lower .Title }}</span>
+    <h1 class="page-head__title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-head__text">{{ . }}</p>{{ end }}
+    {{- end }}
   </header>
   {{- if eq .Kind "taxonomy" }}
     {{ partial "topics.html" . }}

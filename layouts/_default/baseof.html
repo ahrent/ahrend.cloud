@@ -5,9 +5,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">{{ i18n "skip" }}</a>
-  {{- if eq .Kind "page" }}
-  <div class="progress" role="presentation"><div class="progress__bar"></div></div>
-  {{- end }}
   {{- partial "header.html" . }}
   <main id="main" tabindex="-1">
     {{- block "main" . }}{{ end }}

@@ -1,0 +1,53 @@
+# Anzeigenamen der Themen (Tags).
+# Im Artikel steht nur der Schlüssel, z. B.  tags: ["cvad", "teams"]
+#   name  = Name auf der Themen-Seite und in den Pillen (wie vom Hersteller geschrieben)
+#   kurz  = kurze Form für Labels wie „// citrix · teams“
+# Fehlt ein Thema hier, wird der Schlüssel angezeigt.
+
+[citrix]
+  de = { name = "Citrix", kurz = "citrix" }
+  en = { name = "Citrix", kurz = "citrix" }
+
+[cvad]
+  de = { name = "Citrix Virtual Apps and Desktops", kurz = "citrix" }
+  en = { name = "Citrix Virtual Apps and Desktops", kurz = "citrix" }
+
+[daas]
+  de = { name = "Citrix DaaS", kurz = "citrix daas" }
+  en = { name = "Citrix DaaS", kurz = "citrix daas" }
+
+[netscaler]
+  de = { name = "NetScaler", kurz = "netscaler" }
+  en = { name = "NetScaler", kurz = "netscaler" }
+
+[fas]
+  de = { name = "FAS & PKI", kurz = "fas" }
+  en = { name = "FAS & PKI", kurz = "fas" }
+
+[upl]
+  de = { name = "User Personalization Layer", kurz = "upl" }
+  en = { name = "User Personalization Layer", kurz = "upl" }
+
+[avd]
+  de = { name = "Azure Virtual Desktop", kurz = "avd" }
+  en = { name = "Azure Virtual Desktop", kurz = "avd" }
+
+[azure]
+  de = { name = "Azure", kurz = "azure" }
+  en = { name = "Azure", kurz = "azure" }
+
+[intune]
+  de = { name = "Intune", kurz = "intune" }
+  en = { name = "Intune", kurz = "intune" }
+
+[gpo]
+  de = { name = "Gruppenrichtlinien", kurz = "gpo" }
+  en = { name = "Group Policy", kurz = "gpo" }
+
+[powershell]
+  de = { name = "PowerShell", kurz = "powershell" }
+  en = { name = "PowerShell", kurz = "powershell" }
+
+[teams]
+  de = { name = "Microsoft Teams", kurz = "microsoft teams" }
+  en = { name = "Microsoft Teams", kurz = "microsoft teams" }

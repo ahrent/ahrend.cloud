@@ -4,7 +4,7 @@
   <div class="article-wrap{{ if $toc }} article-wrap--toc{{ end }}">
     <article class="article" data-article>
       <header class="article-head">
-        <span class="label label--acc">{{ partial "series-label.html" . }}</span>
+        <span class="label label--acc">{{ partial "series-label.html" (dict "page" . "mode" "artikel") }}</span>
         <h1 class="article-head__title">{{ .Title }}</h1>
         {{- with .Description }}<p class="article-head__lead">{{ . }}</p>{{ end }}
         {{ partial "article-meta.html" . }}
@@ -18,12 +18,12 @@
       <div class="prose prose--numbered">
         {{ .Content }}
       </div>
-      {{ partial "article-foot.html" . }}
+      {{ partial "prev-next.html" . }}
     </article>
     {{- if $toc }}
     <aside class="toc-aside" aria-label="{{ i18n "toc" }}">
       <div class="toc-aside__inner">
-        <span class="label">// {{ lower (i18n "toc") }}</span>
+        <span class="label"><span class="label__slash">//</span> {{ lower (i18n "toc") }}</span>
         <div class="toc toc--numbered">{{ .TableOfContents }}</div>
       </div>
     </aside>

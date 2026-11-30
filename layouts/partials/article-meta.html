@@ -1,15 +1,13 @@
-<dl class="article-meta">
-  <div class="article-meta__item"><dt>{{ i18n "published" }}</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></dd></div>
+{{- /* Schlichte Infozeile unter dem Titel (keine Faktenleiste) */ -}}
+<p class="article-meta">
+  <span>{{ site.Params.authorShort }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ i18n "minRead" .ReadingTime }}</span>
   {{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
-  <div class="article-meta__item"><dt>{{ i18n "updated" }}</dt><dd><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_medium" }}</time></dd></div>
+  <span>{{ i18n "updatedShort" }}: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></span>
   {{- end }}
-  <div class="article-meta__item"><dd style="margin:0">{{ i18n "minRead" .ReadingTime }}</dd></div>
   {{- with .Params.getestet }}
-  <div class="article-meta__item"><dt>{{ i18n "tested" }}</dt><dd>{{ . }}</dd></div>
+  <span>{{ i18n "testedShort" }}: <span class="article-meta__tested">{{ . }}</span></span>
   {{- end }}
-</dl>
-{{- with .GetTerms "tags" }}
-<ul class="article-tags">
-  {{- range . }}<li><a href="{{ .RelPermalink }}"><span class="pill">#{{ .LinkTitle }}</span></a></li>{{ end }}
-</ul>
-{{- end }}
+  {{- range .Translations }}
+  <a class="article-meta__lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ i18n "readOther" }} <span aria-hidden="true">→</span></a>
+  {{- end }}
+</p>

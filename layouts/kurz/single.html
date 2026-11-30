@@ -2,7 +2,7 @@
 <div class="container">
   <article class="article" data-article>
     <header class="article-head">
-      <span class="label label--acc">{{ partial "series-label.html" . }}</span>
+      <span class="label label--acc">{{ partial "series-label.html" (dict "page" . "mode" "artikel") }}</span>
       <h1 class="article-head__title">{{ .Title }}</h1>
       {{- with .Description }}<p class="article-head__lead">{{ . }}</p>{{ end }}
       {{ partial "article-meta.html" . }}
@@ -10,7 +10,7 @@
     <div class="prose">
       {{ .Content }}
     </div>
-    {{ partial "article-foot.html" . }}
+    {{ partial "prev-next.html" . }}
   </article>
 </div>
 {{ end }}

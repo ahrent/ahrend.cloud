@@ -1,17 +1,10 @@
-{{- /* Artikelkarte. Aufruf: partial "card.html" (dict "page" $p "featured" false) */ -}}
+{{- /* Artikelkarte. Aufruf: partial "card.html" (dict "page" $p) */ -}}
 {{- $p := .page -}}
-{{- $featured := .featured | default false -}}
-<article class="card{{ if $featured }} card--featured{{ end }}">
-  <span class="label{{ if $featured }} label--acc{{ end }}">{{ partial "series-label.html" $p }}</span>
-  {{- if $featured }}
-  <h2 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
-  {{- else }}
+<article class="card">
+  <span class="label label--acc">{{ partial "series-label.html" (dict "page" $p "mode" "karte") }}</span>
   <h3 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
-  {{- end }}
   {{- with $p.Description }}<p class="card__text">{{ . }}</p>{{ end }}
-  <div class="card__meta">
-    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time>
-    <span>{{ i18n "minRead" $p.ReadingTime }}</span>
-    {{- range first 2 $p.Params.tags }}<span>#{{ . }}</span>{{ end }}
-  </div>
+  <p class="card__meta">
+    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ partial "datum-kurz.html" $p.Date }}</time> · {{ i18n "minShort" $p.ReadingTime }}
+  </p>
 </article>

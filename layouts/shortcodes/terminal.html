@@ -34,7 +34,7 @@
     {{- $html = printf "%s<span class=\"terminal__line\"><span class=\"terminal__ok\">[ OK ]</span>%s</span>" $html (htmlEscape (strings.TrimPrefix "[ OK ]" $l)) -}}
   {{- else if hasPrefix $l "[FAIL]" -}}
     {{- $all = $all | append $l -}}
-    {{- $html = printf "%s<span class=\"terminal__line\"><span class=\"terminal__fail\">[FAIL]</span>%s</span>" $html (htmlEscape (strings.TrimPrefix "[FAIL]" $l)) -}}
+    {{- $html = printf "%s<span class=\"terminal__line is-fail\"><span class=\"terminal__fail\">[FAIL]</span>%s</span>" $html (htmlEscape (strings.TrimPrefix "[FAIL]" $l)) -}}
   {{- else -}}
     {{- $all = $all | append $l -}}
     {{- $html = printf "%s<span class=\"terminal__line terminal__out\">%s</span>" $html (htmlEscape $l) -}}
