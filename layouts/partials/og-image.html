@@ -1,0 +1,28 @@
+{{- /*
+  Open-Graph-Bild (1200 × 630) je Artikel, beim Build aus dem Front Matter erzeugt.
+  Grundbild: assets/og/og-base.png · Schriften: assets/og/*.ttf
+  Gibt eine Bild-Ressource zurück.
+*/ -}}
+{{- $base := resources.Get "og/og-base.png" -}}
+{{- $img := $base -}}
+{{- if and (eq .Kind "page") (in (slice "artikel" "kurz") .Type) -}}
+  {{- $head := resources.Get "og/SpaceGrotesk-Bold.ttf" -}}
+  {{- $mono := resources.Get "og/JetBrainsMono-Medium.ttf" -}}
+  {{- $label := "// kurz notiert" -}}
+  {{- if eq .Type "artikel" -}}
+    {{- $label = printf "// %s" (lower site.Params.serie) -}}
+    {{- with .Params.nummer }}{{ $label = printf "%s #%02d" $label (int .) }}{{ end -}}
+  {{- end -}}
+  {{- $title := .Title -}}
+  {{- $size := cond (gt (len $title) 42) 58 70 -}}
+  {{- $filters := slice
+      (images.Text $label (dict "color" site.Params.og.acc "size" 30 "x" 80 "y" 150 "font" $mono))
+      (images.Text $title (dict "color" site.Params.og.text "size" $size "linespacing" 10 "x" 80 "y" 205 "font" $head))
+  -}}
+  {{- with .Params.getestet -}}
+    {{- $filters = $filters | append (images.Text (printf "%s: %s" (i18n "tested") .) (dict "color" site.Params.og.muted "size" 26 "x" 80 "y" 495 "font" $mono)) -}}
+  {{- end -}}
+  {{- $img = $base | images.Filter $filters -}}
+  {{- $img = $img | resources.Copy (printf "og/%s-%s.png" .Language.Lang (.File.ContentBaseName | default .Title | urlize)) -}}
+{{- end -}}
+{{- return $img -}}

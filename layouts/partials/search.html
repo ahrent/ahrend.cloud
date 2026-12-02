@@ -1,0 +1,14 @@
+{{- /* Suche: Index liegt auf der Seite selbst (suche.json), wird erst beim Öffnen geladen. */ -}}
+{{- with site.Home.OutputFormats.Get "suche" }}
+<dialog class="search" id="search" data-search-index="{{ .RelPermalink }}" aria-label="{{ i18n "search" }}">
+  <div class="search__box">
+    <div class="search__bar">
+      {{ partial "icon.html" "search" }}
+      <input class="search__input" type="search" id="search-input" placeholder="{{ i18n "searchPlaceholder" }}" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-status">
+      <button class="search__close" type="button" data-search-close><span class="search__esc">Esc</span><span class="visually-hidden">{{ i18n "close" }}</span></button>
+    </div>
+    <p class="search__status" id="search-status" role="status" data-empty="{{ i18n "searchEmpty" }}" data-hint="{{ i18n "searchHint" }}" data-count="{{ i18n "searchCount" }}">{{ i18n "searchHint" }}</p>
+    <ul class="search__results" id="search-results"></ul>
+  </div>
+</dialog>
+{{- end }}

@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-head">
+    <span class="label label--acc">// {{ lower (i18n "notes") }}</span>
+    <h1 class="page-head__title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-head__text">{{ . }}</p>{{ end }}
+  </header>
+  <div class="article" style="margin:0">
+    {{- with .RegularPages }}
+    <ul class="notes">
+      {{- range . }}{{ partial "note-row.html" . }}{{ end }}
+    </ul>
+    {{- else }}
+    <p class="empty">{{ i18n "emptyNotes" }}</p>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,50 @@
+{{- /*
+  Terminal-Block mit Kopieren-Knopf.
+  Aufruf:
+    {{< terminal shell="PowerShell" >}}
+    > Get-Service CitrixBrokerAgent
+    Status   Name               DisplayName
+    Running  BrokerAgent        Citrix Desktop Service
+    [ OK ] Dienst läuft
+    {{< /terminal >}}
+  Zeilen mit "> " am Anfang sind Befehle (nur diese werden kopiert).
+  Zeilen mit "[ OK ]" bzw. "[FAIL]" werden farbig markiert, alles andere ist Ausgabe.
+  Pflicht: shell (PowerShell, cmd, bash)
+*/ -}}
+{{- $shell := .Get "shell" -}}
+{{- if not $shell }}{{ errorf "Shortcode terminal: Parameter \"shell\" fehlt (%s)" .Position }}{{ end -}}
+{{- $sl := lower $shell -}}
+{{- $prompt := "$" -}}
+{{- if in (slice "powershell" "pwsh") $sl }}{{ $prompt = "PS>" }}{{ else if eq $sl "cmd" }}{{ $prompt = ">" }}{{ end -}}
+{{- $id := printf "terminal-%d" .Ordinal -}}
+{{- $raw := strings.TrimRight " \n\r\t" (strings.TrimLeft "\n\r" .Inner) -}}
+{{- $lines := split $raw "\n" -}}
+{{- $cmds := slice -}}
+{{- $all := slice -}}
+{{- $html := "" -}}
+{{- range $lines -}}
+  {{- $l := strings.TrimRight "\r" . -}}
+  {{- if hasPrefix $l "> " -}}
+    {{- $c := strings.TrimPrefix "> " $l -}}
+    {{- $cmds = $cmds | append $c -}}
+    {{- $all = $all | append $c -}}
+    {{- $html = printf "%s<span class=\"terminal__line\"><span class=\"terminal__prompt\">%s </span>%s</span>" $html $prompt (htmlEscape $c) -}}
+  {{- else if hasPrefix $l "[ OK ]" -}}
+    {{- $all = $all | append $l -}}
+    {{- $html = printf "%s<span class=\"terminal__line\"><span class=\"terminal__ok\">[ OK ]</span>%s</span>" $html (htmlEscape (strings.TrimPrefix "[ OK ]" $l)) -}}
+  {{- else if hasPrefix $l "[FAIL]" -}}
+    {{- $all = $all | append $l -}}
+    {{- $html = printf "%s<span class=\"terminal__line is-fail\"><span class=\"terminal__fail\">[FAIL]</span>%s</span>" $html (htmlEscape (strings.TrimPrefix "[FAIL]" $l)) -}}
+  {{- else -}}
+    {{- $all = $all | append $l -}}
+    {{- $html = printf "%s<span class=\"terminal__line terminal__out\">%s</span>" $html (htmlEscape $l) -}}
+  {{- end -}}
+{{- end -}}
+{{- $copy := cond (gt (len $cmds) 0) (delimit $cmds "\n") (delimit $all "\n") -}}
+<div class="terminal">
+  <div class="terminal__bar">
+    <span class="terminal__shell">{{ $shell }}</span>
+    <button class="copy-btn" type="button" data-copy="{{ $id }}" data-copied="{{ i18n "copied" }}">{{ partial "icon.html" "copy" }}<span data-copy-label>{{ i18n "copy" }}</span></button>
+  </div>
+  <pre class="terminal__body" id="{{ $id }}" data-copy-text="{{ $copy }}" tabindex="0"><code>{{ $html | safeHTML }}</code></pre>
+</div>

@@ -1,0 +1,23 @@
+{{- /* Suchindex: Titel, Teaser, Label, Themen und der Rohtext (ohne Shortcode-Syntax und Knopf-Beschriftungen) */ -}}
+{{- $items := slice -}}
+{{- range where site.RegularPages "Type" "in" (slice "artikel" "kurz") -}}
+  {{- $tags := slice -}}
+  {{- range .Params.tags }}{{ $tags = $tags | append (partial "thema.html" (dict "key" . "form" "name")) }}{{ end -}}
+  {{- $x := .RawContent -}}
+  {{- $x = replaceRE `(?s)\{\{[<%]\s*/?\s*[\w-]+` " " $x -}}
+  {{- $x = replaceRE `/?\s*[%>]\}\}` " " $x -}}
+  {{- $x = replaceRE `[\w-]+="([^"]*)"` "$1" $x -}}
+  {{- $x = replaceRE `(?m)^>\s` "" $x -}}
+  {{- $x = replaceRE "[#*_`|]+" " " $x -}}
+  {{- $x = replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" $x -}}
+  {{- $x = replaceRE `\s+` " " $x | strings.TrimSpace -}}
+  {{- $items = $items | append (dict
+      "t" .Title
+      "u" .RelPermalink
+      "d" (.Description | plainify)
+      "l" (partial "series-label.html" (dict "page" . "mode" "artikel") | plainify | htmlUnescape | strings.TrimSpace)
+      "k" (delimit $tags " ")
+      "x" (truncate 4000 "" $x)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-head">
+    <span class="label label--acc">// {{ lower site.Params.serie }}</span>
+    <h1 class="page-head__title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-head__text">{{ . }}</p>{{ end }}
+  </header>
+  {{- $pages := where .RegularPages "Type" "artikel" }}
+  {{- $pager := .Paginate $pages }}
+  {{- with $pager.Pages }}
+  <ul class="cards">
+    {{- range . }}<li>{{ partial "card.html" (dict "page" .) }}</li>{{ end }}
+  </ul>
+  {{- else }}
+  <p class="empty">{{ i18n "emptyArticles" }}</p>
+  {{- end }}
+  {{ partial "pager.html" $pager }}
+</div>
+{{ end }}

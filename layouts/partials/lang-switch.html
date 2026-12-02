@@ -1,0 +1,14 @@
+{{- /* Sprachumschalter DE | EN: aktive Sprache hervorgehoben; Ziel = Übersetzung, sonst Startseite der anderen Sprache */ -}}
+{{- $page := . -}}
+<div class="lang-switch" role="group" aria-label="{{ i18n "language" }}">
+{{- range hugo.Sites -}}
+  {{- $lang := .Language.Lang -}}
+  {{- if eq $lang site.Language.Lang -}}
+    <span class="lang-switch__item is-active" aria-current="true" lang="{{ .Language.Locale }}">{{ upper $lang }}</span>
+  {{- else -}}
+    {{- $target := .Home -}}
+    {{- with index (where $page.Translations "Language.Lang" $lang) 0 }}{{ $target = . }}{{ end -}}
+    <a class="lang-switch__item" href="{{ $target.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}">{{ upper $lang }}</a>
+  {{- end -}}
+{{- end -}}
+</div>

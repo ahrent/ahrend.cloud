@@ -1,0 +1,27 @@
+{{- /* Vorheriger (älterer) und nächster (neuerer) Beitrag desselben Formats und derselben Sprache */ -}}
+{{- $cur := . -}}
+{{- $list := (where site.RegularPages "Type" .Type).ByDate.Reverse -}}
+{{- $older := false -}}{{- $newer := false -}}
+{{- range $i, $p := $list -}}
+  {{- if eq $p.RelPermalink $cur.RelPermalink -}}
+    {{- if gt $i 0 }}{{ $newer = index $list (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $list) }}{{ $older = index $list (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $isArt := eq .Type "artikel" -}}
+{{- if or $older $newer }}
+<nav class="prev-next" aria-label="{{ i18n "prevCase" }} / {{ i18n "nextCase" }}">
+  {{- with $older }}
+  <a class="prev-next__item" href="{{ .RelPermalink }}" rel="prev">
+    <span class="prev-next__dir"><span aria-hidden="true">←</span> {{ cond $isArt (i18n "prevCase") (i18n "prevNote") }}</span>
+    <span class="prev-next__title">{{ .Title }}</span>
+  </a>
+  {{- else }}<span></span>{{ end }}
+  {{- with $newer }}
+  <a class="prev-next__item prev-next__item--next" href="{{ .RelPermalink }}" rel="next">
+    <span class="prev-next__dir">{{ cond $isArt (i18n "nextCase") (i18n "nextNote") }} <span aria-hidden="true">→</span></span>
+    <span class="prev-next__title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

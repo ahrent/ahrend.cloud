@@ -1,0 +1,7 @@
+{{- /* Lesson-learned-Box am Artikelende. Inhalt = Markdown. */ -}}
+{{- $body := trim .Inner " \n" -}}
+{{- if not $body }}{{ errorf "Shortcode lesson: Text fehlt (%s)" .Position }}{{ end -}}
+<aside class="lesson" aria-label="{{ i18n "lesson" }}">
+  <p class="lesson__label">{{ i18n "lesson" }}</p>
+  <div class="lesson__body">{{ .Page.RenderString (dict "display" "block") $body }}</div>
+</aside>

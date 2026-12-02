@@ -1,0 +1,19 @@
+{{- /*
+  Zeigt den Terminal-Ausschnitt aus dem Artikelkopf (Feld „vorschau“) im Text –
+  dieselben Zeilen wie auf der Startseiten-Karte, nur einmal gepflegt.
+  Aufruf:
+    {{< vorschau >}}                 alle Zeilen
+    {{< vorschau nur="fail" >}}      nur [FAIL]-Zeilen   (nur="ok" entsprechend)
+    {{< vorschau titel="ergebnis" >}} eigene Titelzeile (Standard: „diagnose“)
+*/ -}}
+{{- $zeilen := .Page.Params.vorschau -}}
+{{- if not $zeilen }}{{ errorf "Shortcode vorschau: Feld \"vorschau\" fehlt im Artikelkopf (%s)" .Position }}{{ end -}}
+{{- $nur := lower (.Get "nur" | default "") -}}
+{{- if and $nur (not (in (slice "ok" "fail") $nur)) }}{{ errorf "Shortcode vorschau: nur muss \"ok\" oder \"fail\" sein, nicht \"%s\" (%s)" $nur .Position }}{{ end -}}
+{{- if eq $nur "fail" -}}
+  {{- $f := slice }}{{ range $zeilen }}{{ if hasPrefix . "[FAIL]" }}{{ $f = $f | append . }}{{ end }}{{ end }}{{ $zeilen = $f -}}
+{{- else if eq $nur "ok" -}}
+  {{- $f := slice }}{{ range $zeilen }}{{ if hasPrefix . "[ OK ]" }}{{ $f = $f | append . }}{{ end }}{{ end }}{{ $zeilen = $f -}}
+{{- end -}}
+{{- if not $zeilen }}{{ errorf "Shortcode vorschau: keine passenden Zeilen für nur=\"%s\" (%s)" $nur .Position }}{{ end -}}
+{{ partial "mini-term.html" (dict "zeilen" $zeilen "titel" (.Get "titel") "inline" true) }}

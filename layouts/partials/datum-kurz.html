@@ -1,0 +1,7 @@
+{{- /* „7. Nov. 2026“ (DE) bzw. „Nov 7, 2026“ (EN) */ -}}
+{{- if eq site.Language.Lang "de" -}}
+  {{- $m := index (slice "Jan." "Feb." "März" "Apr." "Mai" "Juni" "Juli" "Aug." "Sept." "Okt." "Nov." "Dez.") (sub (int .Month) 1) -}}
+  {{- printf "%d. %s %d" .Day $m .Year -}}
+{{- else -}}
+  {{- .Format "Jan 2, 2006" -}}
+{{- end -}}

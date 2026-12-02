@@ -1,0 +1,24 @@
+{{- /*
+  Hervorgehobene Karte (neuester Artikel).
+  Optional im Front Matter:  vorschau: ["[ OK ] …", "[ OK ] …", "[FAIL] …"]  (vorschau_titel: Standard „diagnose“)
+  → kleiner Terminal-Ausschnitt rechts neben dem Text. Ohne „vorschau“ bleibt die Karte einspaltig.
+  Im Artikel zeigt {{< vorschau >}} dieselben Zeilen.
+*/ -}}
+{{- $p := . -}}
+<article class="card card--featured{{ if $p.Params.vorschau }} card--with-preview{{ end }}">
+  <div class="card--featured__text">
+    <div class="card__kicker">
+      {{- with $p.Params.nummer }}<span class="badge">#{{ printf "%02d" (int .) }}</span>{{ end }}
+      <span class="label label--acc">{{ partial "series-label.html" (dict "page" $p "mode" "featured") }}</span>
+    </div>
+    <h2 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- with $p.Description }}<p class="card__text">{{ . }}</p>{{ end }}
+    <p class="card__meta">
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time>
+      · {{ i18n "minRead" $p.ReadingTime }}
+    </p>
+  </div>
+  {{- with $p.Params.vorschau }}
+  {{ partial "mini-term.html" (dict "zeilen" . "titel" $p.Params.vorschau_titel) }}
+  {{- end }}
+</article>

@@ -1,0 +1,16 @@
+{{- /*
+  Entscheidet, ob ein Inhaltsverzeichnis erscheint.
+  toc: true | false | auto (Standard)
+  auto = ab tocMinMinutes Lesezeit UND mindestens tocMinHeadings Überschriften (h2/h3)
+*/ -}}
+{{- $t := .Params.toc | default "auto" -}}
+{{- $show := false -}}
+{{- if eq (printf "%v" $t) "true" -}}
+  {{- $show = true -}}
+{{- else if eq (printf "%v" $t) "false" -}}
+  {{- $show = false -}}
+{{- else -}}
+  {{- $count := len (findRE `<h[23][\s>]` .Content) -}}
+  {{- $show = and (ge .ReadingTime (int site.Params.tocMinMinutes)) (ge $count (int site.Params.tocMinHeadings)) -}}
+{{- end -}}
+{{- return $show -}}

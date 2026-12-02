@@ -1,0 +1,31 @@
+{{- /*
+  Label über Titeln.
+  Aufruf: partial "series-label.html" (dict "page" $p "mode" "artikel"|"karte"|"featured")
+    artikel  → „// microsoft teams · aus dem projekt #01“
+    karte    → „// citrix · upl“ (nur Themen)
+    featured → „// aus dem projekt · microsoft teams“
+*/ -}}
+{{- $p := .page -}}
+{{- $mode := .mode | default "artikel" -}}
+{{- $themen := slice -}}
+{{- range first 2 ($p.Params.tags | default slice) -}}
+  {{- $k := partial "thema.html" (dict "key" . "form" "kurz") -}}
+  {{- if not (in $themen $k) }}{{ $themen = $themen | append $k }}{{ end -}}
+{{- end -}}
+{{- $serie := "" -}}
+{{- if eq $p.Type "artikel" -}}
+  {{- $serie = lower site.Params.serie -}}
+{{- else if eq $p.Type "kurz" -}}
+  {{- $serie = lower (i18n "notes") -}}
+{{- end -}}
+{{- $nr := "" -}}
+{{- with $p.Params.nummer }}{{ $nr = printf " #%02d" (int .) }}{{ end -}}
+{{- $parts := slice -}}
+{{- if eq $mode "karte" -}}
+  {{- $parts = $themen | default (slice $serie) -}}
+{{- else if eq $mode "featured" -}}
+  {{- $parts = (slice $serie) | append (first 1 $themen) -}}
+{{- else -}}
+  {{- $parts = (first 1 $themen) | append (printf "%s%s" $serie (cond (eq $p.Type "artikel") $nr "")) -}}
+{{- end -}}
+<span class="label__slash">//</span> {{ delimit $parts " · " }}

@@ -1,0 +1,52 @@
+{{- /*
+  Konfig-Tabs: Gruppenrichtlinie | Intune | Prüfen
+  Aufruf:
+    {{< konfig richtlinie="Computer"
+        gpo="Computerkonfiguration > Richtlinien > Administrative Vorlagen > …"
+        intune="Settings Catalog > …"
+        pruefen="gpresult /scope computer /h C:\Temp\gpo.html" >}}
+    Optional: Einstellung und Wert als Markdown, erscheint im Tab „Gruppenrichtlinie“.
+    {{< /konfig >}}
+  Pflicht: richtlinie (Computer | Benutzer; EN: Computer | User), gpo, intune, pruefen
+  Der Inhalt zwischen öffnendem und schließendem Tag ist optional; ohne Inhalt
+  den Shortcode selbstschließend schreiben: {{< konfig … />}}
+*/ -}}
+{{- $r := .Get "richtlinie" -}}
+{{- $gpo := .Get "gpo" -}}
+{{- $intune := .Get "intune" -}}
+{{- $pruefen := .Get "pruefen" -}}
+{{- range $k, $v := dict "richtlinie" $r "gpo" $gpo "intune" $intune "pruefen" $pruefen -}}
+  {{- if not $v }}{{ errorf "Shortcode konfig: Parameter \"%s\" fehlt (%s)" $k $.Position }}{{ end -}}
+{{- end -}}
+{{- $scope := "" -}}
+{{- $rl := lower $r -}}
+{{- if eq $rl "computer" }}{{ $scope = i18n "policyComputer" }}
+{{- else if in (slice "benutzer" "user") $rl }}{{ $scope = i18n "policyUser" }}
+{{- else }}{{ errorf "Shortcode konfig: richtlinie muss \"Computer\" oder \"Benutzer\" sein, nicht \"%s\" (%s)" $r .Position }}{{ end -}}
+{{- $id := printf "konfig-%d" .Ordinal -}}
+{{- $sep := `<span class="sep" aria-label="&gt;">›</span>` -}}
+{{- $gpoParts := slice }}{{ range split $gpo ">" }}{{ $gpoParts = $gpoParts | append (htmlEscape (trim . " ")) }}{{ end -}}
+{{- $intParts := slice }}{{ range split $intune ">" }}{{ $intParts = $intParts | append (htmlEscape (trim . " ")) }}{{ end -}}
+<div class="konfig" data-konfig>
+  <div class="konfig__tabs" role="tablist" aria-label="{{ i18n "tabGpo" }} / {{ i18n "tabIntune" }} / {{ i18n "tabCheck" }}">
+    <button class="konfig__tab" type="button" role="tab" id="{{ $id }}-t1" aria-controls="{{ $id }}-p1" aria-selected="true">{{ i18n "tabGpo" }}</button>
+    <button class="konfig__tab" type="button" role="tab" id="{{ $id }}-t2" aria-controls="{{ $id }}-p2" aria-selected="false" tabindex="-1">{{ i18n "tabIntune" }}</button>
+    <button class="konfig__tab" type="button" role="tab" id="{{ $id }}-t3" aria-controls="{{ $id }}-p3" aria-selected="false" tabindex="-1">{{ i18n "tabCheck" }}</button>
+  </div>
+  <div class="konfig__panel" role="tabpanel" id="{{ $id }}-p1" aria-labelledby="{{ $id }}-t1" tabindex="0">
+    <span class="konfig__scope">{{ $scope }}</span>
+    <p class="konfig__path">{{ delimit $gpoParts (printf " %s " $sep) | safeHTML }}</p>
+    {{- with .Inner }}{{ with trim . " \n" }}
+    <div class="konfig__note">{{ $.Page.RenderString (dict "display" "block") . }}</div>
+    {{- end }}{{ end }}
+  </div>
+  <div class="konfig__panel" role="tabpanel" id="{{ $id }}-p2" aria-labelledby="{{ $id }}-t2" tabindex="0" hidden>
+    <p class="konfig__path">{{ delimit $intParts (printf " %s " $sep) | safeHTML }}</p>
+  </div>
+  <div class="konfig__panel" role="tabpanel" id="{{ $id }}-p3" aria-labelledby="{{ $id }}-t3" tabindex="0" hidden>
+    <div class="konfig__cmd">
+      <code id="{{ $id }}-cmd">{{ $pruefen }}</code>
+      <button class="copy-btn" type="button" data-copy="{{ $id }}-cmd" data-copied="{{ i18n "copied" }}">{{ partial "icon.html" "copy" }}<span data-copy-label>{{ i18n "copy" }}</span></button>
+    </div>
+  </div>
+</div>
