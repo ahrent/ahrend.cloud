@@ -21,7 +21,7 @@ Tim Ahrend, Anschrift wie oben.
 
 ## Hinweis
 
-ahrend.cloud ist ein persönlicher Blog. Alle Inhalte geben ausschließlich meine persönliche Meinung wieder und nicht die meines Arbeitgebers oder meiner Kunden.
+ahrend.cloud ist ein persönlicher Blog. Alle Inhalte geben ausschließlich meine persönliche Meinung wieder.
 
 ## Haftung für Inhalte
 
