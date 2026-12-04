@@ -39,6 +39,21 @@ Unter Windows: `winget install Hugo.Hugo.Extended`.
 Vorlage: `content/de/artikel/musterartikel/index.md` (Entwurf, zeigt alle Bausteine).
 Englische Fassung mit gleichem `translationKey` unter `content/en/articles/`.
 
+### Format „Anleitung“ (EN „How-to“)
+
+Für Schritt-für-Schritt-Anleitungen statt gelöster Fälle. Liegt ebenfalls unter Artikel.
+Vorlage: `content/de/artikel/muster-anleitung.md` bzw. `content/en/articles/sample-how-to.md`.
+
+```yaml
+format: anleitung     # statt Serie + Nummer: Label „// anleitung“, kein Nummer-Abzeichen
+```
+
+- Kapitel frei benennen (keine Pflicht für Fehlerbild → Diagnose → Ursache → Lösung); sie werden trotzdem nummeriert.
+- Kein `nummer` im Artikelkopf.
+- Terminal-Ausschnitt: Titelzeile standardmäßig „prüfen“ statt „diagnose“.
+- Vorheriger/Nächster: Bei einer Anleitung als Ziel steht „Artikel“ statt „Fall“.
+- Name des Formats je Sprache: `formatAnleitung` in `hugo.toml`.
+
 ### Themen und Terminal-Ausschnitt im Artikelkopf
 
 ```yaml

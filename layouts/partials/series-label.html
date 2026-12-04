@@ -2,8 +2,10 @@
   Label über Titeln.
   Aufruf: partial "series-label.html" (dict "page" $p "mode" "artikel"|"karte"|"featured")
     artikel  → „// microsoft teams · aus dem projekt #01“
-    karte    → „// citrix · upl“ (nur Themen)
+    karte    → „// citrix · upl“ (nur Themen; Anleitung: „// anleitung · citrix“)
     featured → „// aus dem projekt · microsoft teams“
+  Anleitungen (format: anleitung) tragen statt Serie + Nummer den Formatnamen:
+    artikel  → „// citrix fas · anleitung“
 */ -}}
 {{- $p := .page -}}
 {{- $mode := .mode | default "artikel" -}}
@@ -13,15 +15,20 @@
   {{- if not (in $themen $k) }}{{ $themen = $themen | append $k }}{{ end -}}
 {{- end -}}
 {{- $serie := "" -}}
-{{- if eq $p.Type "artikel" -}}
+{{- $anleitung := and (eq $p.Type "artikel") (eq $p.Params.format "anleitung") -}}
+{{- if $anleitung -}}
+  {{- $serie = lower site.Params.formatAnleitung -}}
+{{- else if eq $p.Type "artikel" -}}
   {{- $serie = lower site.Params.serie -}}
 {{- else if eq $p.Type "kurz" -}}
   {{- $serie = lower (i18n "notes") -}}
 {{- end -}}
 {{- $nr := "" -}}
-{{- with $p.Params.nummer }}{{ $nr = printf " #%02d" (int .) }}{{ end -}}
+{{- with and (not $anleitung) $p.Params.nummer }}{{ $nr = printf " #%02d" (int .) }}{{ end -}}
 {{- $parts := slice -}}
-{{- if eq $mode "karte" -}}
+{{- if and (eq $mode "karte") $anleitung -}}
+  {{- $parts = (slice $serie) | append (first 1 $themen) -}}
+{{- else if eq $mode "karte" -}}
   {{- $parts = $themen | default (slice $serie) -}}
 {{- else if eq $mode "featured" -}}
   {{- $parts = (slice $serie) | append (first 1 $themen) -}}

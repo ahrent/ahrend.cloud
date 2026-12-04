@@ -1,6 +1,6 @@
 {{- /*
   Hervorgehobene Karte (neuester Artikel).
-  Optional im Front Matter:  vorschau: ["[ OK ] …", "[ OK ] …", "[FAIL] …"]  (vorschau_titel: Standard „diagnose“)
+  Optional im Front Matter:  vorschau: ["[ OK ] …", "[ OK ] …", "[FAIL] …"]  (vorschau_titel: Standard „diagnose“, bei Anleitungen „prüfen“)
   → kleiner Terminal-Ausschnitt rechts neben dem Text. Ohne „vorschau“ bleibt die Karte einspaltig.
   Im Artikel zeigt {{< vorschau >}} dieselben Zeilen.
 */ -}}
@@ -8,7 +8,7 @@
 <article class="card card--featured{{ if $p.Params.vorschau }} card--with-preview{{ end }}">
   <div class="card--featured__text">
     <div class="card__kicker">
-      {{- with $p.Params.nummer }}<span class="badge">#{{ printf "%02d" (int .) }}</span>{{ end }}
+      {{- with and (ne $p.Params.format "anleitung") $p.Params.nummer }}<span class="badge">#{{ printf "%02d" (int .) }}</span>{{ end }}
       <span class="label label--acc">{{ partial "series-label.html" (dict "page" $p "mode" "featured") }}</span>
     </div>
     <h2 class="card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
@@ -19,6 +19,7 @@
     </p>
   </div>
   {{- with $p.Params.vorschau }}
-  {{ partial "mini-term.html" (dict "zeilen" . "titel" $p.Params.vorschau_titel) }}
+  {{- $titel := $p.Params.vorschau_titel | default (cond (eq $p.Params.format "anleitung") (lower (i18n "tabCheck")) "diagnose") }}
+  {{ partial "mini-term.html" (dict "zeilen" . "titel" $titel) }}
   {{- end }}
 </article>
