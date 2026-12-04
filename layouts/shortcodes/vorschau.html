@@ -4,7 +4,7 @@
   Aufruf:
     {{< vorschau >}}                 alle Zeilen
     {{< vorschau nur="fail" >}}      nur [FAIL]-Zeilen   (nur="ok" entsprechend)
-    {{< vorschau titel="ergebnis" >}} eigene Titelzeile (Standard: „diagnose“)
+    {{< vorschau titel="ergebnis" >}} eigene Titelzeile (Standard: „diagnose“, bei Anleitungen „prüfen“)
 */ -}}
 {{- $zeilen := .Page.Params.vorschau -}}
 {{- if not $zeilen }}{{ errorf "Shortcode vorschau: Feld \"vorschau\" fehlt im Artikelkopf (%s)" .Position }}{{ end -}}
@@ -16,4 +16,5 @@
   {{- $f := slice }}{{ range $zeilen }}{{ if hasPrefix . "[ OK ]" }}{{ $f = $f | append . }}{{ end }}{{ end }}{{ $zeilen = $f -}}
 {{- end -}}
 {{- if not $zeilen }}{{ errorf "Shortcode vorschau: keine passenden Zeilen für nur=\"%s\" (%s)" $nur .Position }}{{ end -}}
-{{ partial "mini-term.html" (dict "zeilen" $zeilen "titel" (.Get "titel") "inline" true) }}
+{{- $titel := .Get "titel" | default (cond (eq .Page.Params.format "anleitung") (lower (i18n "tabCheck")) "diagnose") -}}
+{{ partial "mini-term.html" (dict "zeilen" $zeilen "titel" $titel "inline" true) }}

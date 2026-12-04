@@ -9,7 +9,9 @@
   {{- $head := resources.Get "og/SpaceGrotesk-Bold.ttf" -}}
   {{- $mono := resources.Get "og/JetBrainsMono-Medium.ttf" -}}
   {{- $label := "// kurz notiert" -}}
-  {{- if eq .Type "artikel" -}}
+  {{- if and (eq .Type "artikel") (eq .Params.format "anleitung") -}}
+    {{- $label = printf "// %s" (lower site.Params.formatAnleitung) -}}
+  {{- else if eq .Type "artikel" -}}
     {{- $label = printf "// %s" (lower site.Params.serie) -}}
     {{- with .Params.nummer }}{{ $label = printf "%s #%02d" $label (int .) }}{{ end -}}
   {{- end -}}

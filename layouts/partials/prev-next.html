@@ -9,17 +9,21 @@
   {{- end -}}
 {{- end -}}
 {{- $isArt := eq .Type "artikel" -}}
+{{- /* Bei Artikeln richtet sich die Bezeichnung nach dem Ziel: Fall oder Anleitung („Artikel“) */ -}}
+{{- $dirPrev := cond $isArt "prevCase" "prevNote" -}}{{- $dirNext := cond $isArt "nextCase" "nextNote" -}}
+{{- if and $isArt $older (eq $older.Params.format "anleitung") }}{{ $dirPrev = "prevArticle" }}{{ end -}}
+{{- if and $isArt $newer (eq $newer.Params.format "anleitung") }}{{ $dirNext = "nextArticle" }}{{ end -}}
 {{- if or $older $newer }}
-<nav class="prev-next" aria-label="{{ i18n "prevCase" }} / {{ i18n "nextCase" }}">
+<nav class="prev-next" aria-label="{{ i18n $dirPrev }} / {{ i18n $dirNext }}">
   {{- with $older }}
   <a class="prev-next__item" href="{{ .RelPermalink }}" rel="prev">
-    <span class="prev-next__dir"><span aria-hidden="true">←</span> {{ cond $isArt (i18n "prevCase") (i18n "prevNote") }}</span>
+    <span class="prev-next__dir"><span aria-hidden="true">←</span> {{ i18n $dirPrev }}</span>
     <span class="prev-next__title">{{ .Title }}</span>
   </a>
   {{- else }}<span></span>{{ end }}
   {{- with $newer }}
   <a class="prev-next__item prev-next__item--next" href="{{ .RelPermalink }}" rel="next">
-    <span class="prev-next__dir">{{ cond $isArt (i18n "nextCase") (i18n "nextNote") }} <span aria-hidden="true">→</span></span>
+    <span class="prev-next__dir">{{ i18n $dirNext }} <span aria-hidden="true">→</span></span>
     <span class="prev-next__title">{{ .Title }}</span>
   </a>
   {{- end }}

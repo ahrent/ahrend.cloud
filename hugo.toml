@@ -48,6 +48,8 @@ capitalizeListTitles = false
     [languages.de.params]
       # Serienname – hier an einer Stelle änderbar
       serie = "Aus dem Projekt"
+      # Name des Formats „Anleitung“ (Front Matter: format: anleitung)
+      formatAnleitung = "Anleitung"
       description = "Gelöste Fälle aus Citrix- und Microsoft-Projekten – mit Gruppenrichtlinie, Intune-Pfad und Prüfbefehl zum direkten Nachbauen."
     [[languages.de.menus.main]]
       name = "Artikel"
@@ -73,6 +75,7 @@ capitalizeListTitles = false
     weight = 2
     [languages.en.params]
       serie = "From the field"
+      formatAnleitung = "How-to"
       description = "Solved cases from Citrix and Microsoft projects – with the Group Policy setting, the Intune path and a command to verify, ready to reproduce."
     [[languages.en.menus.main]]
       name = "Articles"
